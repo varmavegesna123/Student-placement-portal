@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Left Sidebar -->
+    <div class="col-lg-3">
+        <div class="dashboard-sidebar mb-4">
+            <div class="p-4 text-center border-bottom bg-light">
+                <div class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm"
+                    style="width: 80px; height: 80px; font-size: 2.5rem;">
+                    <i class="bi bi-buildings"></i>
+                </div>
+                <h5 class="fw-bold text-dark mb-0">{{ company.company_name }}</h5>
+                <p class="text-muted small">Employer Account</p>
+                <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-sm rounded-pill w-100 mt-2 shadow-sm"><i
+                        class="bi bi-plus-lg me-1"></i> Post New Job</a>
+            </div>
+
+            <div class="py-2">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link active">
+                    <i class="bi bi-list-task"></i> My Job Postings
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-dark m-0">Company Dashboard</h3>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="clean-card d-flex align-items-center p-4 border-start border-4 border-primary">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded text-primary me-4">
+                        <i class="bi bi-briefcase h3 m-0"></i>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold text-dark m-0">{{ company.jobs|length }}</h3>
+                        <p class="text-muted m-0 fw-semibold">Active Postings</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="clean-card d-flex align-items-center p-4 border-start border-4 border-success">
+                    <div class="bg-success bg-opacity-10 p-3 rounded text-success me-4">
+                        <i class="bi bi-people h3 m-0"></i>
+                    </div>
+                    <div>
+                        {% set total_apps = namespace(count=0) %}
+                        {% for job in company.jobs %}
+                        {% set total_apps.count = total_apps.count + job.applications|length %}
+                        {% endfor %}
+                        <h3 class="fw-bold text-dark m-0">{{ total_apps.count }}</h3>
+                        <p class="text-muted m-0 fw-semibold">Total Applicants</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Table -->
+        <div class="clean-card p-0 overflow-hidden shadow-sm">
+            <div class="p-4 border-bottom bg-light">
+                <h5 class="fw-bold m-0 text-dark">Recent Job Postings</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Job Details</th>
+                            <th>Posted On</th>
+                            <th class="text-center">Applicants</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for job in company.jobs|sort(attribute='date_posted', reverse=True) %}
+                        <tr>
+                            <td class="ps-4 py-3">
+                                <h6 class="fw-bold text-primary mb-1">{{ job.title }}</h6>
+                                <span class="text-muted small"><i class="bi bi-cash me-1"></i>{{ job.salary }}</span>
+                            </td>
+                            <td class="py-3 text-muted small align-middle">
+                                {{ job.date_posted.strftime('%d %b, %Y') }}
+                            </td>
+                            <td class="text-center py-3 align-middle">
+                                <span class="badge bg-secondary rounded-pill px-3">{{ job.applications|length }}</span>
+                            </td>
+                            <td class="text-end pe-4 py-3 align-middle">
+                                <a href="{{ url_for('view_applicants', job_id=job.id) }}"
+                                    class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                    Review Applicants
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+                                <i class="bi bi-journal-x text-muted display-4 mb-3 d-block"></i>
+                                <h6 class="text-muted fw-normal">You haven't posted any jobs yet.</h6>
+                                <a href="{{ url_for('post_job') }}"
+                                    class="btn btn-primary btn-sm rounded-pill mt-2">Create First Post</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

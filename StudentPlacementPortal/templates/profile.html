@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 justify-content-center">
+    <!-- Left Sidebar -->
+    <div class="col-lg-3 d-none d-lg-block">
+        <div class="dashboard-sidebar mb-4">
+            <div class="py-2">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+                    <i class="bi bi-grid-1x2"></i> Dashboard Overview
+                </a>
+                <a href="{{ url_for('jobs') }}" class="sidebar-link">
+                    <i class="bi bi-briefcase"></i> Available Jobs
+                </a>
+                <a href="{{ url_for('profile') }}" class="sidebar-link active">
+                    <i class="bi bi-person-badge"></i> My Profile & Resume
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-8">
+        <div class="clean-card shadow-sm p-0 overflow-hidden">
+            <div class="bg-light p-4 border-bottom d-flex align-items-center">
+                <div class="bg-primary text-white rounded-circle p-3 d-flex align-items-center justify-content-center me-3 shadow-sm"
+                    style="width: 60px; height: 60px;">
+                    <i class="bi bi-person-gear h3 mb-0"></i>
+                </div>
+                <div>
+                    <h4 class="fw-bold text-dark m-0">Professional Profile</h4>
+                    <p class="text-muted small m-0">Update your academic details and resume to stand out.</p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="p-4 p-md-5">
+                {{ form.hidden_tag() }}
+
+                <h6 class="text-primary fw-bold text-uppercase mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">
+                    Academic Information</h6>
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label class="form-label text-muted fw-bold small">Branch / Department</label>
+                        {{ form.branch(class="form-control bg-light", placeholder="e.g. Computer Science") }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted fw-bold small">Current CGPA</label>
+                        {{ form.cgpa(class="form-control bg-light", placeholder="e.g. 8.5") }}
+                    </div>
+                </div>
+
+                <hr class="text-muted opacity-25 mb-4">
+
+                <h6 class="text-primary fw-bold text-uppercase mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">
+                    Skills & Experience</h6>
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold small">Technical Skills</label>
+                    {{ form.skills(class="form-control bg-light", rows="3", placeholder="Python, React, SQL, Agile...")
+                    }}
+                    <div class="form-text text-muted small"><i class="bi bi-info-circle me-1"></i> Separate skills with
+                        commas. These help recruiters find you.</div>
+                </div>
+
+                <hr class="text-muted opacity-25 mb-4">
+
+                <h6 class="text-primary fw-bold text-uppercase mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">
+                    Document Upload</h6>
+                <div class="mb-5 bg-light p-4 rounded-3 border border-1">
+                    <label class="form-label text-dark fw-bold">Resume (PDF Only)</label>
+                    {{ form.resume(class="form-control mb-2") }}
+
+                    {% if student.resume %}
+                    <div
+                        class="d-flex align-items-center p-3 mt-3 bg-white rounded border border-success border-opacity-25 shadow-sm">
+                        <i class="bi bi-file-earmark-pdf-fill text-danger h3 mb-0 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="m-0 text-dark fw-semibold">Current Resume Uploaded</h6>
+                            <a href="{{ url_for('static', filename='uploads/' + student.resume) }}" target="_blank"
+                                class="text-primary text-decoration-none small fw-semibold">Click to View Document</a>
+                        </div>
+                        <i class="bi bi-check-circle-fill text-success h4 m-0"></i>
+                    </div>
+                    {% else %}
+                    <div class="text-warning small mt-2">
+                        <i class="bi bi-exclamation-circle me-1"></i> No resume uploaded yet. Your applications will be
+                        incomplete.
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('dashboard') }}"
+                        class="btn btn-light rounded-pill px-4 fw-semibold border">Cancel</a>
+                    {{ form.submit(class="btn btn-primary rounded-pill px-5 shadow-sm") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

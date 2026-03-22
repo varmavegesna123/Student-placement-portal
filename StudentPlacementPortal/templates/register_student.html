@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="clean-card shadow p-4 p-md-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-mortarboard-fill text-primary display-5 mb-2"></i>
+                <h3 class="fw-bold text-dark">Student Registration</h3>
+                <p class="text-muted small">Join your campus network to find jobs</p>
+            </div>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    <label class="form-label text-muted small font-weight-bold">Full Name</label>
+                    {{ form.name(class="form-control bg-light", placeholder="John Doe") }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted small font-weight-bold">Email address</label>
+                    {{ form.email(class="form-control bg-light", placeholder="john@student.edu") }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted small font-weight-bold">Password</label>
+                    {{ form.password(class="form-control bg-light", placeholder="Create a password") }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted small font-weight-bold">Confirm Password</label>
+                    {{ form.confirm_password(class="form-control bg-light", placeholder="Repeat password") }}
+                </div>
+                <div class="d-grid mt-4">
+                    {{ form.submit(class="btn btn-primary btn-lg rounded-pill shadow-sm") }}
+                </div>
+            </form>
+            <div class="mt-4 text-center border-top pt-3">
+                <p class="text-muted small">Already registered? <a href="{{ url_for('login') }}"
+                        class="text-primary text-decoration-none fw-bold">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center py-5 bg-white rounded-4 shadow-sm mb-5 px-4">
+    <div class="col-lg-7 text-center text-lg-start mb-4 mb-lg-0">
+        <h1 class="display-4 fw-bold mb-3 text-dark">
+            Welcome to <span class="text-primary">ABC College</span> Placement Portal
+        </h1>
+        <p class="lead text-muted mb-4">
+            Connect with top recruiters, showcase your skills, and land your dream job right from campus.
+        </p>
+
+        <!-- Search Bar -->
+        <form action="{{ url_for('jobs') }}" method="GET"
+            class="d-flex bg-light p-2 rounded-pill border w-100 mx-auto mx-lg-0" style="max-width: 500px;">
+            <i class="bi bi-search ms-3 mt-2 text-muted"></i>
+            <input type="text" name="q" class="form-control border-0 bg-transparent shadow-none"
+                placeholder="Search by job title or company...">
+            <button class="btn btn-primary rounded-pill px-4" type="submit">Search</button>
+        </form>
+    </div>
+    <div class="col-lg-5 text-center">
+        <img src="https://ui-avatars.com/api/?name=Placement+Portal&background=f3f2ef&color=0a66c2&rounded=true&size=300"
+            alt="Placement Hero" class="img-fluid rounded-circle shadow-sm">
+        <div class="mt-4">
+            <a href="{{ url_for('register_student') }}"
+                class="btn btn-primary btn-lg rounded-pill px-5 me-2 shadow-sm">Apply Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="row text-center mb-5 g-4">
+    <div class="col-md-4">
+        <div class="clean-card h-100 mb-0">
+            <h2 class="text-primary fw-bold">150+</h2>
+            <p class="text-muted mb-0">Partner Companies</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="clean-card h-100 mb-0">
+            <h2 class="text-primary fw-bold">1000+</h2>
+            <p class="text-muted mb-0">Students Placed</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="clean-card h-100 mb-0">
+            <h2 class="text-primary fw-bold">95%</h2>
+            <p class="text-muted mb-0">Placement Rate</p>
+        </div>
+    </div>
+</div>
+
+<!-- Latest Jobs Section -->
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <h3 class="fw-bold m-0">Latest Job Listings</h3>
+    <a href="{{ url_for('jobs') }}" class="text-primary text-decoration-none fw-semibold">View all jobs <i
+            class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="clean-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-light p-3 rounded me-3 text-primary">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Software Engineer</h5>
+                    <small class="text-muted">TechNova Corp</small>
+                </div>
+            </div>
+            <p class="text-muted small flex-grow-1">Looking for fresh graduates with strong knowledge in Python and
+                React. Join our dynamic team.</p>
+            <div class="mt-3 text-end">
+                <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">View
+                    Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="clean-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-light p-3 rounded me-3 text-primary">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Data Consultant</h5>
+                    <small class="text-muted">Axiom Analytics</small>
+                </div>
+            </div>
+            <p class="text-muted small flex-grow-1">Seeking analytical minds for deep data research. SQL and Pandas
+                skills preferred.</p>
+            <div class="mt-3 text-end">
+                <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">View
+                    Details</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="clean-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-light p-3 rounded me-3 text-primary">
+                    <i class="bi bi-laptop"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">UX Designer</h5>
+                    <small class="text-muted">Creative Co</small>
+                </div>
+            </div>
+            <p class="text-muted small flex-grow-1">Design intuitive and beautiful user experiences. Figma portfolio
+                required.</p>
+            <div class="mt-3 text-end">
+                <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">View
+                    Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center text-muted py-4 border-top mt-5 bg-white rounded-3 shadow-sm">
+    <p class="mb-1 fw-semibold text-dark">ABC College Placement Cell</p>
+    <small><i class="bi bi-envelope me-1"></i> placements@abccollege.edu | <i class="bi bi-telephone me-1"></i> +91
+        9876543210</small>
+    <div class="mt-2 text-secondary" style="font-size: 0.8rem;">
+        &copy; 2026 ABC College. All rights reserved.
+    </div>
+</footer>
+{% endblock %}

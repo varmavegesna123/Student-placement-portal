@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a href="{{ url_for('dashboard') }}" class="text-decoration-none text-muted fw-semibold small">
+                <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="clean-card p-0 overflow-hidden shadow-sm border-top border-4 border-primary">
+            <div class="bg-light p-4 border-bottom">
+                <h4 class="fw-bold text-dark m-0">Create Job Posting</h4>
+                <p class="text-muted small m-0">Fill out details to attract the best students.</p>
+            </div>
+
+            <form method="POST" class="p-4 p-md-5">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold small">Job Title</label>
+                    {{ form.title(class="form-control bg-light", placeholder="e.g. Junior Web Developer") }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold small">Job Description</label>
+                    {{ form.description(class="form-control bg-light", rows="5", placeholder="Describe the role,
+                    responsibilities, and team...") }}
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <label class="form-label text-muted fw-bold small">Salary Package</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-currency-dollar text-muted"></i></span>
+                            {{ form.salary(class="form-control bg-light border-start-0 ps-0", placeholder="e.g. 10 LPA
+                            or Competitive") }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="form-label text-muted fw-bold small">Requirements</label>
+                    {{ form.requirements(class="form-control bg-light", rows="3", placeholder="List required degrees,
+                    technical skills, etc.") }}
+                </div>
+
+                <div class="d-flex justify-content-end border-top pt-4">
+                    <a href="{{ url_for('dashboard') }}"
+                        class="btn btn-light rounded-pill px-4 me-2 fw-semibold">Cancel</a>
+                    {{ form.submit(class="btn btn-primary rounded-pill px-5 shadow-sm") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
